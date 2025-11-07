@@ -1,0 +1,120 @@
+/* Website Starter - Single File React Component Tailwind CSS required (postcss/tailwind setup) or include via CDN for quick preview. How to use:
+
+1. Create a React app (Vite or Create React App).
+
+
+2. Install Tailwind and configure, or add Tailwind CDN to index.html for quick preview.
+
+
+3. Replace App.jsx with this file, or import this component into your app.
+
+
+
+This is a production-ready, single-page layout with Hero, Features, Gallery, and Contact sections. */
+
+import React from "react"; import { motion } from "framer-motion";
+
+export default function WebsiteStarter() { return ( <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 text-gray-900 antialiased"> <header className="max-w-6xl mx-auto p-6 flex items-center justify-between"> <div className="flex items-center gap-3"> <div className="w-10 h-10 rounded-full bg-black/90 text-white flex items-center justify-center font-bold">WP</div> <div> <h1 className="text-lg font-semibold">Website Starter</h1> <p className="text-xs text-gray-500">Cepat • Rapi • Siap dikustom</p> </div> </div>
+
+<nav className="hidden md:flex gap-6 text-sm">
+      <a href="#features" className="hover:underline">Fitur</a>
+      <a href="#gallery" className="hover:underline">Gallery</a>
+      <a href="#contact" className="hover:underline">Kontak</a>
+      <a href="#" className="px-3 py-1 rounded-md border text-sm">Masuk</a>
+    </nav>
+
+    <button className="md:hidden p-2 rounded-md border">Menu</button>
+  </header>
+
+  <main className="max-w-6xl mx-auto px-6 py-12">
+    <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div>
+        <motion.h2
+          initial={{ y: 12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="text-4xl sm:text-5xl font-extrabold leading-tight"
+        >
+          Buat website cepat dan keren untuk projectmu
+        </motion.h2>
+
+        <p className="mt-4 text-gray-600">Template single-page responsif. Cocok untuk portofolio, landing page, atau server komunitas RP/GTA.</p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#contact" className="inline-block bg-black text-white px-5 py-3 rounded-2xl font-medium">Hubungi Saya</a>
+          <a href="#features" className="inline-block px-5 py-3 rounded-2xl border">Lihat Fitur</a>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-600">
+          <div className="p-3 bg-white rounded-lg shadow-sm">💡 Custom domain</div>
+          <div className="p-3 bg-white rounded-lg shadow-sm">⚡ Kecepatan tinggi</div>
+          <div className="p-3 bg-white rounded-lg shadow-sm">🔒 SSL & keamanan</div>
+          <div className="p-3 bg-white rounded-lg shadow-sm">🛠️ Mudah dikustom</div>
+        </div>
+      </div>
+
+      <div className="flex justify-center">
+        <div className="w-full max-w-md bg-gradient-to-tr from-white to-gray-100 rounded-2xl p-6 shadow-lg">
+          <div className="h-56 bg-gray-50 rounded-md border flex items-center justify-center text-gray-400">Preview Image / Screenshot</div>
+
+          <div className="mt-4 text-sm text-gray-600">Contoh layout, ganti gambar dengan screenshot proyekmu.</div>
+
+          <div className="mt-4 flex gap-3">
+            <button className="flex-1 px-4 py-2 rounded-lg border">Unduh Tema</button>
+            <button className="px-4 py-2 rounded-lg bg-black text-white">Live Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" className="mt-16">
+      <h3 className="text-2xl font-semibold">Fitur utama</h3>
+      <p className="text-gray-600 mt-2">Dibuat supaya mudah dikembangkan dan di-deploy.</p>
+
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article className="p-6 bg-white rounded-xl shadow-sm">
+          <h4 className="font-semibold">Responsif</h4>
+          <p className="mt-2 text-sm text-gray-600">Tampilan optimal di semua ukuran layar.</p>
+        </article>
+
+        <article className="p-6 bg-white rounded-xl shadow-sm">
+          <h4 className="font-semibold">Mudah dikustom</h4>
+          <p className="mt-2 text-sm text-gray-600">Tailwind + React — ubah teks, warna, dan layout dengan cepat.</p>
+        </article>
+
+        <article className="p-6 bg-white rounded-xl shadow-sm">
+          <h4 className="font-semibold">Form Kontak</h4>
+          <p className="mt-2 text-sm text-gray-600">Form dasar sudah tersedia, siap dihubungkan ke backend.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" className="mt-16">
+      <h3 className="text-2xl font-semibold">Gallery / Screenshot</h3>
+      <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="h-32 bg-gray-50 rounded-lg border flex items-center justify-center text-gray-300">Gambar {i + 1}</div>
+        ))}
+      </div>
+    </section>
+
+    <section id="contact" className="mt-16 bg-white rounded-xl p-8 shadow-sm">
+      <h3 className="text-2xl font-semibold">Kontak</h3>
+      <p className="text-gray-600 mt-2">Isi form ini untuk menerima email/whatsapp (butuh backend / service untuk kirim nyata).</p>
+
+      <form className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input className="p-3 rounded-md border" placeholder="Nama" />
+        <input className="p-3 rounded-md border" placeholder="Email atau WA" />
+        <textarea className="md:col-span-2 p-3 rounded-md border" rows={4} placeholder="Pesan singkat..." />
+        <div className="md:col-span-2 flex gap-3">
+          <button type="button" className="px-4 py-2 rounded-lg bg-black text-white">Kirim</button>
+          <button type="reset" className="px-4 py-2 rounded-lg border">Bersihkan</button>
+        </div>
+      </form>
+    </section>
+
+    <footer className="mt-12 text-center text-sm text-gray-500">© {new Date().getFullYear()} Website Starter — dibuat dengan ChatGPT</footer>
+  </main>
+</div>
+
+); }
